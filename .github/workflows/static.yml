@@ -9,13 +9,13 @@ permissions:
   id-token: write
 concurrency:
   group: portfolio-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   publish:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-slim
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -25,8 +25,10 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare public files
         run: |
-          mkdir _site
+          mkdir -p _site/nahushnakhate-portfolio
           cp index.html styles.css portfolio.js nn.svg mumbai.png *.woff *-OFL.txt _site/
+          cp _site/*.* _site/nahushnakhate-portfolio/
+          sed -i 's|https://nahush03.github.io/|https://nahush03.github.io/nahushnakhate-portfolio/|g' _site/nahushnakhate-portfolio/index.html
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
